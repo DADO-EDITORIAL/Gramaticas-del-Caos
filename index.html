@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="sources/imagenes/favicon.png">
   <link rel="apple-touch-icon" href="sources/imagenes/apple-touch-icon.png">
   <title>Gramáticas del caos · Libro digital</title>
-  <meta name="version" content="7.0">
+  <meta name="version" content="7.1">
   <style>
 /* ==========================================================
        Diagramación tomada de «diagramación.svgz» (columna de 7682 u.)
@@ -336,6 +336,7 @@ html:has(body.reduce-motion) { scroll-behavior: auto; }
 .book-index summary{cursor:pointer;font-weight:700;min-height:44px;padding:.6rem 0;text-decoration:underline}
 .book-index-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .book-index-links a{padding:.5rem 0;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline}
+.libro{overflow-anchor:none}
 .book-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;max-width:760px;margin:1rem auto 2rem}
 .book-nav .btn{min-height:44px;flex:1 1 9rem}
 .book-nav [aria-disabled=true]{cursor:not-allowed;text-decoration:line-through}
@@ -489,12 +490,18 @@ body.reduce-motion .book-sheet{animation:none!important}
       <div class="sec-in book-inner">
         <span class="kicker">03 · Leer</span>
         <h2 class="title" id="libroTitle">Lee el libro digital</h2>
-        <p id="bookHelp">Lee las 41 páginas con Anterior y Siguiente. El texto está disponible para tu lector de pantalla en ambos modos. Puedes mostrarlo en pantalla o silenciar el sonido de las páginas. La numeración sigue el archivo PDF (incluye páginas dobles como una sola vista).</p>
+        <p id="bookHelp">Lee las 41 páginas con Anterior y Siguiente. Los controles permanecen encima de la página y el lector de pantalla anuncia cada cambio. El texto está disponible para tu lector de pantalla en ambos modos. Puedes mostrarlo en pantalla o silenciar el sonido de las páginas. La numeración sigue el archivo PDF (incluye páginas dobles como una sola vista).</p>
         <div class="row book-preferences" id="bookControls" role="group" aria-label="Preferencias del libro" hidden>
           <button type="button" class="btn secondary" id="bookText" aria-pressed="false" aria-controls="bookPages" aria-label="Lectura en texto: mostrar el texto en lugar de la imagen del libro">Lectura en texto</button>
           <button type="button" class="btn secondary" id="bookSound" aria-pressed="true" aria-label="Sonido de páginas: activar o desactivar el sonido al avanzar o retroceder">Sonido de páginas <span id="bookSoundState" aria-hidden="true">· Activado</span></button>
         </div>
         <nav class="book-index" aria-label="Índice del libro"><details><summary aria-label="Índice de capítulos: mostrar u ocultar los enlaces para ir a un capítulo">Índice de capítulos</summary><div class="book-index-links"><a href="#pagina-01">Portada (p. 1)</a> <a href="#pagina-02">Conjuro a les indomables (p. 2)</a> <a href="#pagina-03">Conjugación primera (p. 3)</a> <a href="#pagina-08">Conjugación segunda (p. 8)</a> <a href="#pagina-13">Conjugación tercera (p. 13)</a> <a href="#pagina-21">Cuerpxs mutantes (p. 21)</a> <a href="#pagina-30">Antimoda Radikal (p. 30)</a> <a href="#pagina-39">Epílogo (p. 39)</a> <a href="#pagina-41">Contraportada (p. 41)</a></div></details></nav>
+        <nav class="book-nav" id="bookNav" aria-label="Navegación de páginas del libro" hidden>
+          <button type="button" class="btn secondary" id="bookPrev" aria-controls="bookPages" aria-disabled="true" aria-label="Anterior: volver a la página anterior del libro">Anterior</button>
+          <p class="page-counter" id="bookStatus" aria-hidden="true">1 de 41</p>
+          <button type="button" class="btn secondary" id="bookNext" aria-controls="bookPages" aria-label="Siguiente: avanzar a la próxima página del libro">Siguiente</button>
+        </nav>
+        <p class="sr-only" id="bookAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="book-pages" id="bookPages">
 <article aria-labelledby="titulo-pagina-01" class="book-page" id="pagina-01">
 <h3 id="titulo-pagina-01" tabindex="-1">Página 1 de 41 · Portada</h3>
@@ -1066,11 +1073,7 @@ Apoya:</p>
 </div>
 </article>
 </div>
-        <nav class="book-nav" id="bookNav" aria-label="Navegación de páginas del libro" hidden>
-          <button type="button" class="btn secondary" id="bookPrev" aria-controls="bookPages" aria-disabled="true" aria-label="Anterior: volver a la página anterior del libro">Anterior</button>
-          <p class="page-counter" id="bookStatus" aria-hidden="true">1 de 41</p>
-          <button type="button" class="btn secondary" id="bookNext" aria-controls="bookPages" aria-label="Siguiente: avanzar a la próxima página del libro">Siguiente</button>
-        </nav>
+
         <p class="book-links"><a href="sources/pdf/gramaticas-del-caos.pdf?v=7" aria-label="Abrir PDF original del libro">Abrir PDF original</a></p>
         <p class="book-quality">La alternativa textual se conserva de la edición anterior y se ajustó a las páginas de esta edición. El PDF final no contiene texto extraíble; queda pendiente revisar la equivalencia del texto y las descripciones de imágenes.</p>
         <noscript><p>Las páginas y sus textos están disponibles en lectura continua sin JavaScript. Usa el índice para saltar a un capítulo.</p></noscript>
@@ -1141,7 +1144,7 @@ Apoya:</p>
     $('bookSoundState').textContent = soundOn ? '· Activado' : '· Silenciado';
   }
   syncSound();
-  function show(n, turn=false, focus=false){
+  function show(n, turn=false){
     if(!Number.isFinite(n)) return;
     const previous=current;
     current=Math.min(total,Math.max(1,Math.trunc(n)));
@@ -1161,11 +1164,11 @@ Apoya:</p>
         try { sound.currentTime=0; sound.play().catch(()=>{}); } catch (_) {}
       }
     }
-    // El lector de pantalla anuncia el H3 y continúa con el texto de la página.
-    if(focus) article.querySelector('h3').focus();
+    // Mantiene el foco en el control utilizado. Anuncia el H3 sin mover la ventana.
+    if(current!==previous) $('bookAnnouncement').textContent=article.querySelector('h3').textContent;
   }
-  $('bookPrev').addEventListener('click',()=>{if(current>1)show(current-1,true,true);});
-  $('bookNext').addEventListener('click',()=>{if(current<total)show(current+1,true,true);});
+  $('bookPrev').addEventListener('click',()=>{if(current>1)show(current-1,true);});
+  $('bookNext').addEventListener('click',()=>{if(current<total)show(current+1,true);});
   $('bookText').addEventListener('click',()=>{
     textMode=!textMode;
     $('bookText').setAttribute('aria-pressed',String(textMode));
@@ -1179,9 +1182,11 @@ Apoya:</p>
   });
   document.querySelectorAll('.book-index a').forEach(a=>a.addEventListener('click',e=>{
     const n=Number(a.hash.slice(-2)); if(!n)return;
-    e.preventDefault(); a.closest('details').open=false; show(n,true,true);
+    e.preventDefault();
+    // El índice permanece abierto para evitar cambios de altura y pérdida del foco.
+    show(n,true);
   }));
-  function hashPage(){const m=location.hash.match(/^#pagina-(\d{2})$/);if(m)show(Number(m[1]),false,true);}
+  function hashPage(){const m=location.hash.match(/^#pagina-(\d{2})$/);if(m){show(Number(m[1])); pages[current-1].querySelector('h3').focus({preventScroll:true});}}
   window.addEventListener('hashchange',hashPage);
   show(1); $('bookControls').hidden=false; $('bookNav').hidden=false; hashPage();
 })();
