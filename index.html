@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="sources/imagenes/favicon.png">
   <link rel="apple-touch-icon" href="sources/imagenes/apple-touch-icon.png">
   <title>Gramáticas del caos · Libro digital</title>
-  <meta name="version" content="6.0">
+  <meta name="version" content="7.0">
   <style>
 /* ==========================================================
        Diagramación tomada de «diagramación.svgz» (columna de 7682 u.)
@@ -362,7 +362,16 @@ body.reduce-motion .book-sheet{animation:none!important}
 .book-quality{font-size:.95rem}
 @media(max-width:500px){.book-nav{gap:.5rem}.book-nav .page-counter{flex-basis:100%;order:-1}}
 
-  </style>
+  
+.audio-interactive{max-width:32rem;width:100%;border:2px solid var(--sec-line);border-radius:1rem;padding:1rem;margin-top:1rem}
+.audio-primary{gap:.5rem}.audio-primary .btn{min-height:44px;min-width:44px}.audio-primary .btn:disabled{opacity:.65;cursor:not-allowed}
+.audio-label{display:block;font-weight:600;margin-top:1rem;font-size:.9rem}
+#audioSeek{display:block;width:100%;min-height:44px;accent-color:var(--sec-ink);margin:0}
+.audio-time{font-variant-numeric:tabular-nums;margin:0;font-size:.9rem}
+#audioVolume{width:min(7rem,100%);min-height:44px;accent-color:var(--sec-ink)}
+.audio-tools{margin-top:.6rem}.audio-tools .speed{flex-wrap:wrap}.audio-tools select{max-width:100%;min-height:44px}
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -381,7 +390,7 @@ body.reduce-motion .book-sheet{animation:none!important}
               <a href="#inicio" aria-label="Inicio: ir al comienzo de Gramáticas del caos">Inicio</a>
               <a href="#audiolibro" aria-label="Audio: ir al reproductor del audiolibro">Audio</a>
               <a href="#videos" aria-label="Videos: ir al carrusel de videos del libro">Videos</a>
-              <a href="#libro" aria-label="Libro: ir al lector de las 46 páginas">Libro</a>
+              <a href="#libro" aria-label="Libro: ir al lector de las 41 páginas">Libro</a>
               <a href="#lsc" aria-label="LSC: ir al video en Lengua de Señas Colombiana">LSC</a>
               <a class="wide" href="#agradecimientos" aria-label="Agradecimientos: ir a los créditos de las organizaciones">Agradecimientos</a>
             </div>
@@ -420,24 +429,22 @@ body.reduce-motion .book-sheet{animation:none!important}
           <h2 class="sr-only" id="audiolibro" tabindex="-1">Audiolibro</h2>
           <p class="lead">Libro digital accesible con audiolibro, videos y Lengua de Señas Colombiana.</p>
 
-          <div class="pill" id="customAudio" role="group" aria-label="Reproductor del audiolibro" hidden>
-            <button class="pill-play" id="audioPlay" type="button" aria-label="Audiolibro no disponible aún" disabled>
-              <svg class="i-play" viewBox="6756 3440 121 121" aria-hidden="true"><path d="M6756.95 3559.09l0 -118.88c39.99,19.29 79.94,38.59 119.93,57.88 -39.99,20.33 -79.94,40.67 -119.93,61z"/></svg>
-              <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="1"/><rect x="12" y="2" width="5" height="16" rx="1"/></svg>
-            </button>
-            <input class="seek" id="audioSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Barra de progreso del audiolibro: use las flechas para adelantar o retroceder" disabled>
-            <span class="time" id="audioTime" aria-hidden="true">0:00 / 0:00</span>
+          <audio id="audioPlayer" controls controlslist="nodownload" preload="metadata" src="sources/audio/audiolibro.mp3?v=7" aria-label="Audiolibro de Gramáticas del caos"></audio>
+          <div id="customAudio" class="audio-interactive" role="group" aria-label="Controles del audiolibro" hidden>
+            <div class="row audio-primary">
+              <button class="btn" id="audioPlay" type="button" aria-label="Reproducir el audiolibro">Reproducir</button>
+              <button class="btn secondary" id="audioBack" type="button" aria-label="Retroceder 15 segundos en el audiolibro" disabled>−15 s</button>
+              <button class="btn secondary" id="audioForward" type="button" aria-label="Avanzar 15 segundos en el audiolibro" disabled>+15 s</button>
+            </div>
+            <label for="audioSeek" class="audio-label">Progreso del audiolibro</label>
+            <input id="audioSeek" type="range" min="0" max="1" step="1" value="0" aria-label="Progreso del audiolibro: use las flechas para adelantar o retroceder" disabled>
+            <p id="audioTime" class="audio-time">0:00 / 0:00</p>
+            <div class="row audio-tools" id="audioTools">
+              <label class="speed" for="audioRate">Velocidad <select id="audioRate" aria-label="Velocidad de reproducción del audiolibro"><option value="0.8">Lenta (0,8×)</option><option value="1" selected>Normal (1×)</option><option value="1.2">Rápida (1,2×)</option></select></label>
+              <label class="speed" for="audioVolume">Volumen <input id="audioVolume" aria-label="Volumen del audiolibro: use las flechas para ajustar" type="range" min="0" max="100" step="5" value="100" aria-valuetext="100 por ciento"></label>
+            </div>
           </div>
-          <audio id="audioPlayer" controls controlslist="nodownload" preload="metadata" src="sources/audio/audiolibro.mp3" aria-label="Audiolibro de Gramáticas del caos"></audio>
-          <p class="status" id="audioStatus" aria-live="polite"></p>
-
-          <div class="row audio-tools" id="audioTools" hidden>
-            <label class="speed" for="audioRate">Velocidad
-              <select id="audioRate" aria-label="Velocidad de reproducción del audiolibro"><option value="0.8">Lenta</option><option value="1" selected>Normal</option><option value="1.2">Rápida</option></select>
-            </label>
-            <label class="speed" for="audioVolume">Volumen <input id="audioVolume" aria-label="Volumen: ajustar el volumen del audiolibro con las flechas" type="range" min="0" max="1" step="0.05" value="1"></label>
-
-          </div>
+          <p class="status" id="audioStatus" role="status" aria-live="polite"></p>
         </div>
 
       </div>
@@ -482,245 +489,146 @@ body.reduce-motion .book-sheet{animation:none!important}
       <div class="sec-in book-inner">
         <span class="kicker">03 · Leer</span>
         <h2 class="title" id="libroTitle">Lee el libro digital</h2>
-        <p id="bookHelp">Lee las 46 páginas con Anterior y Siguiente. El texto está disponible para tu lector de pantalla en ambos modos. Puedes mostrarlo en pantalla o silenciar el sonido de las páginas. La numeración sigue el archivo PDF.</p>
+        <p id="bookHelp">Lee las 41 páginas con Anterior y Siguiente. El texto está disponible para tu lector de pantalla en ambos modos. Puedes mostrarlo en pantalla o silenciar el sonido de las páginas. La numeración sigue el archivo PDF (incluye páginas dobles como una sola vista).</p>
         <div class="row book-preferences" id="bookControls" role="group" aria-label="Preferencias del libro" hidden>
           <button type="button" class="btn secondary" id="bookText" aria-pressed="false" aria-controls="bookPages" aria-label="Lectura en texto: mostrar el texto en lugar de la imagen del libro">Lectura en texto</button>
           <button type="button" class="btn secondary" id="bookSound" aria-pressed="true" aria-label="Sonido de páginas: activar o desactivar el sonido al avanzar o retroceder">Sonido de páginas <span id="bookSoundState" aria-hidden="true">· Activado</span></button>
         </div>
-        <nav class="book-index" aria-label="Índice del libro"><details><summary aria-label="Índice de capítulos: mostrar u ocultar los enlaces para ir a un capítulo">Índice de capítulos</summary><div class="book-index-links"><a href="#pagina-01">Portada (p. 1)</a> <a href="#pagina-05">Índice (p. 5)</a> <a href="#pagina-07">Conjuro a les indomables (p. 7)</a> <a href="#pagina-08">Conjugación primera (p. 8)</a> <a href="#pagina-13">Conjugación segunda (p. 13)</a> <a href="#pagina-18">Conjugación tercera (p. 18)</a> <a href="#pagina-26">Cuerpxs mutantes (p. 26)</a> <a href="#pagina-35">Antimoda Radikal (p. 35)</a> <a href="#pagina-44">Epílogo (p. 44)</a> <a href="#pagina-46">Contraportada (p. 46)</a></div></details></nav>
-        <div id="bookPages" class="book-pages">
-          <article class="book-page" id="pagina-01" aria-labelledby="titulo-pagina-01">
-            <h3 id="titulo-pagina-01" tabindex="-1">Página 1 de 46 · Portada</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-01.webp" alt="" width="1600" height="1074" fetchpriority="high" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Escrituras tullidas y monstruosas
+        <nav class="book-index" aria-label="Índice del libro"><details><summary aria-label="Índice de capítulos: mostrar u ocultar los enlaces para ir a un capítulo">Índice de capítulos</summary><div class="book-index-links"><a href="#pagina-01">Portada (p. 1)</a> <a href="#pagina-02">Conjuro a les indomables (p. 2)</a> <a href="#pagina-03">Conjugación primera (p. 3)</a> <a href="#pagina-08">Conjugación segunda (p. 8)</a> <a href="#pagina-13">Conjugación tercera (p. 13)</a> <a href="#pagina-21">Cuerpxs mutantes (p. 21)</a> <a href="#pagina-30">Antimoda Radikal (p. 30)</a> <a href="#pagina-39">Epílogo (p. 39)</a> <a href="#pagina-41">Contraportada (p. 41)</a></div></details></nav>
+        <div class="book-pages" id="bookPages">
+<article aria-labelledby="titulo-pagina-01" class="book-page" id="pagina-01">
+<h3 id="titulo-pagina-01" tabindex="-1">Página 1 de 41 · Portada</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" fetchpriority="high" height="1146" src="sources/pdf/paginas-v7/pagina-01.webp" width="1800"/></div></div>
+<div class="book-text"><p>Gramáticas del caos.</p>
+<p>Escrituras tullidas y monstruosas
  para cuerpes en Resistencia</p>
-              <p>gramáticas
-del
-ca  s</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-02" aria-labelledby="titulo-pagina-02">
-            <h3 id="titulo-pagina-02" tabindex="-1">Página 2 de 46 · Presentación</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-02.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Gramáticas del Caos es un libro vivo y accesible, creado para 
-explorarse de distintas maneras.</p>
-              <p>Incluye textos en braille, interpretación en Lengua de Señas 
-Colombiana (LSC) , un código QR/ NFC que conecta con 
-audiolibro, videos y paisajes sonoros.</p>
-              <p>Porque existen muchas formas de leer, sentir y habitar las 
-palabras, las imágenes y los cuerpos.</p>
-              <p>ESCANEA ESTE CÓDIGO Y ENCONTRARÁS
-TODA LA INFORMACIÓN NECESARIA
-PARA TU ACCESIBILIDAD</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-03" aria-labelledby="titulo-pagina-03">
-            <h3 id="titulo-pagina-03" tabindex="-1">Página 3 de 46 · Créditos</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-03.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Escrituras tullidas &amp; monstruosas para Cuerpxs en Resistencia</p>
-              <p>Autoría colectiva
-Lxs Cuerpos del Caos</p>
-              <p>María Lucía Vélez Velásquez / Nicolás Vélez Velásquez / Nicolás 
-García Cano / Lina María Granada Restrepo
-Junior César Rivera Osorio / Julian Andrés Rivera Osorio / Andre Marín 
-Arcila / Marceline Marín Arcila</p>
-              <p>Creación y escrituras caóticas
-Andre Marín Monster y Oshnur Niño Posada</p>
-              <p>Edición y corrección de textos
-Andre Marín Monster</p>
-              <p>Diseño y diagramación
-Marceline Marín y Dado Editorial</p>
-              <p>gramáticas
-del
-ca  s</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-04" aria-labelledby="titulo-pagina-04">
-            <h3 id="titulo-pagina-04" tabindex="-1">Página 4 de 46 · Créditos (continuación)</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-04.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Adaptación a braille
-Dado Editorial</p>
-              <p>Diseño de elementos táctiles y hápticos
-Dado Editorial</p>
-              <p>Interpretación en lengua de señas colombiana (LSC)
-Liliana Barragán</p>
-              <p>Voz y narración audiolibro
-Alma Ortiz</p>
-              <p>Videos
-Geekjote</p>
-              <p>Esta publicación fue posible gracias al proyecto ganador de la convo-
-catoria Sostener lo Colectivo, del Fondo Lunaria</p>
-              <p>Pereira, Colombia, 2026</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-05" aria-labelledby="titulo-pagina-05">
-            <h3 id="titulo-pagina-05" tabindex="-1">Página 5 de 46 · Índice</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-05.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>CONJURO A LES INDOMABLES- Página 6
+
+</div>
+</article>
+
+
+
+
+
+<article aria-labelledby="titulo-pagina-02" class="book-page" id="pagina-02">
+<h3 id="titulo-pagina-02" tabindex="-1">Página 2 de 41 · Conjuro a les indomables</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-02.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>CONJURO A LES INDOMABLES 
 (a nuestres hermanes y ancestres)</p>
-              <p>CONJUGACIÓN PRIMERA: DESCOMPOSICIONES Y TORCEDURAS- Página 7
-•
-¿Gramáticas caóticas?
-•
- Polifonía de Lecturas</p>
-              <p>CONJUGACIÓN SEGUNDA: MORFOLOGÍA DE CUERPOS TULLIDES- Página 12
-•
-Miscelánea de anomalías
-•
-Brotamos del caos
-•
-Artes vivas, monstruosas y montañosas</p>
-              <p>CONJUGACIONES GRAMATICALES</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-06" aria-labelledby="titulo-pagina-06">
-            <h3 id="titulo-pagina-06" tabindex="-1">Página 6 de 46 · Índice (continuación)</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-06.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>CONJUGACIÓN TERCERA: TEATRO Y RITUALES DESOBEDIENTES - Página 17
-•
-Herbarium Specimen
-Experiencia performativa y ritual de acuerpamiento CRIP</p>
-              <p>•
-Cuerpes Mutantes
-Laboratorios de artes vivas, máscaras y pasarela fierosa.</p>
-              <p>•
-Antimoda Radikal
-Conjuro audiovisual de identidades subversivas contra cis-tema</p>
-              <p>EPÌLOGO: DESPUES DEL CAOS FLORECEREMOS - Página 43</p>
-              <p>INSERTOS (ARCHIVOS ANEXOS)
-SEMÁNTICA DE RAREZAS
-CRIP-CIONARIO
-Manifiesto &quot;Nuestra ternura es 
-radikal&quot;</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-07" aria-labelledby="titulo-pagina-07">
-            <h3 id="titulo-pagina-07" tabindex="-1">Página 7 de 46 · Conjuro a les indomables</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-07.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>CONJURO A LES INDOMABLES 
-(a nuestres hermanes y ancestres)</p>
-              <p>A nuestras especies hermanas:
+<p>A nuestras especies hermanas:
 las plantas, les animales, les humanes, los ríos…</p>
-              <p>A nuestres amigues los bichos raros, les monstruos, las bestias, les 
+<p>A nuestres amigues los bichos raros, les monstruos, las bestias, les 
 olvidades, les exiliades, les esquizoides, les excluides, las anomalías, por 
 permitirnos sentir el exceso de lo vivo en su extraña diversidad y su forma 
 de amar tan inefable e inconmensurable.</p>
-              <p>Con todas nuestras espinas, nuestra furia, nuestra monstruosidad y 
+<p>Con todas nuestras espinas, nuestra furia, nuestra monstruosidad y 
 ternura radical para ustedes y para todas las crips que están por llegar.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-08" aria-labelledby="titulo-pagina-08">
-            <h3 id="titulo-pagina-08" tabindex="-1">Página 8 de 46 · Conjugación primera</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-08.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Navegamos océanos de mareas altas. Durante millones de años intentamos nadar en un
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-03" class="book-page" id="pagina-03">
+<h3 id="titulo-pagina-03" tabindex="-1">Página 3 de 41 · Conjugación primera</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-03.webp" width="1800"/></div></div>
+<div class="book-text"><p>CONJUGACIÒN PRIMERA:</p><p>Descomposiciones y torceduras.</p><p>Gramáticas caóticas</p>
+<p>Navegamos océanos de mareas altas. Durante millones de años intentamos nadar en un
 lenguaje que nos impusieron, pero en nosotres ya existía una lengua de orden 
 impredecible.</p>
-              <p>Esta es nuestra gramática: caótica y agrietada; nuestras primeras palabras las 
+<p>Esta es nuestra gramática: caótica y agrietada; nuestras primeras palabras las 
 entendió el bosque, los ríos bañaron con su flujo nuestros conjuros y poemas tullidos, 
 que con la danza de nuestros movimientos ya gritaban un códex, una forma bestial de
 comunicarnos, que se escribe con el cuerpo, con la rareza, con el error, en un orden 
 aleatorio,imbricado en el desborde, sin instrucciones de lectura.</p>
-              <p>Gramáticas caóticas</p>
-              <p>CONJUGACIÒN PRIMERA:</p>
-              <p>descomposiciones
-torceduras
-Y</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-09" aria-labelledby="titulo-pagina-09">
-            <h3 id="titulo-pagina-09" tabindex="-1">Página 9 de 46 · Polifonía de lecturas</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-09.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Este libro no se lee de una sola manera.</p>
-              <p>Como nuestres cuerpes, es multiforme, cambiante, indócil.</p>
-              <p>Tiene más de una entrada, más de una voz y más de una manera de existir. 
+
+
+
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-04" class="book-page" id="pagina-04">
+<h3 id="titulo-pagina-04" tabindex="-1">Página 4 de 41 · Polifonía de lecturas</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-04.webp" width="1800"/></div></div>
+<div class="book-text"><p>/Polifonía de lecturas/</p><p>Instrucciones para entrar en un libro indomable.</p>
+<p>Este libro no se lee de una sola manera.</p>
+<p>Como nuestres cuerpes, es multiforme, cambiante, indócil.</p>
+<p>Tiene más de una entrada, más de una voz y más de una manera de existir. 
 Puedes recorrerlo con los ojos, las manos, los oídos o desde las posibilidades de tu 
 propio cuerpo. Algunas palabras se dejan tocar, otras se levantan del papel, algunas se 
 escuchan y otras abren caminos hacia experiencias que no caben en la página.</p>
-              <p>Aquí la lectura no es una orden ni una prueba de comprensión: es una 
+<p>Aquí la lectura no es una orden ni una prueba de comprensión: es una 
 posibilidad de encuentro.</p>
-              <p>/Polifonía de lecturas/</p>
-              <p>Instrucciones para entrar en un libro indomable.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-10" aria-labelledby="titulo-pagina-10">
-            <h3 id="titulo-pagina-10" tabindex="-1">Página 10 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-10.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Hemos tejido un pequeño bestiario de palabras: expresiones tullidas,
+
+
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-05" class="book-page" id="pagina-05">
+<h3 id="titulo-pagina-05" tabindex="-1">Página 5 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-05.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Hemos tejido un pequeño bestiario de palabras: expresiones tullidas,
  monstruosas, discas y desobedientes que nombran mundos que muchas veces han 
 sido silenciados.</p>
-              <p>Si alguna palabra te resulta extraña, te invitamos a explorar nuestro Cripcionario, un 
+<p>Si alguna palabra te resulta extraña, te invitamos a explorar nuestro Cripcionario, un 
 diccionario disca para encontrarnos con los sentidos que inventamos, las palabras que 
 reapropiamos y los lenguajes que seguimos mutando.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-11" aria-labelledby="titulo-pagina-11">
-            <h3 id="titulo-pagina-11" tabindex="-1">Página 11 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-11.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Este libro ...</p>
-              <p>Encontrarás texturas, relieves y palabras en braille que 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-06" class="book-page" id="pagina-06">
+<h3 id="titulo-pagina-06" tabindex="-1">Página 6 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-06.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Este libro ...</p>
+<p>Encontrarás texturas, relieves y palabras en braille que 
 saltan del papel para encontrarse con tus manos.</p>
-              <p>Visitarás territorios de imágenes y formas. Algunos 
+<p>Visitarás territorios de imágenes y formas. Algunos 
 códigos QR te llevarán a videos de nuestras experiencias 
 performáticas y teatrales.</p>
-              <p>Algunas voces desbordarán el papel y se harán en 
+<p>Algunas voces desbordarán el papel y se harán en 
 sonidos, relatos y registrosa  los que podrás llegar 
 mediante códigos QR.</p>
-              <p>Recorreràs pausas, silencios, ritmos y espacios para leer 
+<p>Recorreràs pausas, silencios, ritmos y espacios para leer 
 sin prisa.</p>
-              <p>Sus palabras podrán salir de la página, volverse gesto, 
+<p>Sus palabras podrán salir de la página, volverse gesto, 
 cuerpo, presencia y acción.
 SE MUEVE</p>
-              <p>SE RESPIRA</p>
-              <p>SE ESCUCHA</p>
-              <p>SE MIRA</p>
-              <p>SE TOCA</p>
-              <p>Bienvenide a esta polifonía indomable. 
+<p>SE RESPIRA</p>
+<p>SE ESCUCHA</p>
+<p>SE MIRA</p>
+<p>SE TOCA</p>
+<p>Bienvenide a esta polifonía indomable. 
 Que tu cuerpo encuentre aquí otras formas de torcerle el ritmo al mundo.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-12" aria-labelledby="titulo-pagina-12">
-            <h3 id="titulo-pagina-12" tabindex="-1">Página 12 de 46 · Metamorfosis</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-12.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>METAMORFOSIS</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-13" aria-labelledby="titulo-pagina-13">
-            <h3 id="titulo-pagina-13" tabindex="-1">Página 13 de 46 · Conjugación segunda</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-13.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>somos una miscelánea de anomalías/
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-07" class="book-page" id="pagina-07">
+<h3 id="titulo-pagina-07" tabindex="-1">Página 7 de 41 · Metamorfosis</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-07.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>METAMORFOSIS</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-08" class="book-page" id="pagina-08">
+<h3 id="titulo-pagina-08" tabindex="-1">Página 8 de 41 · Conjugación segunda</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-08.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>somos una miscelánea de anomalías/
 un gabinete de monstruosidades/
 una oda a la mixtura/</p>
-              <p>Somos flores, animales, ríos, montañas,
+<p>Somos flores, animales, ríos, montañas,
 Estás a punto de sumergirte en la rareza, 
 nuestro lugar seguro en el mundo.</p>
-              <p>Miscelánea de</p>
-              <p>CONJUGACIÓN 
+<p>Miscelánea de</p>
+<p>CONJUGACIÓN 
 SEGUNDA:</p>
-              <p>morfología
+<p>morfología
 cuerpos tullides</p>
-              <p>de
+<p>de
 anomalías</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-14" aria-labelledby="titulo-pagina-14">
-            <h3 id="titulo-pagina-14" tabindex="-1">Página 14 de 46 · Brotamos del caos</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-14.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Brotamos del caos</p>
-              <p>Nosotres somos les cuerpes del caos: una 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-09" class="book-page" id="pagina-09">
+<h3 id="titulo-pagina-09" tabindex="-1">Página 9 de 41 · Brotamos del caos</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-09.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Brotamos del caos</p>
+<p>Nosotres somos les cuerpes del caos: una 
 combinación relacional, enmarañada y 
 colectiva. Devenimos de materias vivas y 
 más allá de las humanas.
@@ -728,7 +636,7 @@ El movimiento nos une desde nuestras
 anomalías ¿teatro o performance? no 
 sabemos que es, solo sabemosde
 movimiento amorfo, crip, monstruoso.</p>
-              <p>Vivimos emancipades de toda vigilancia, 
+<p>Vivimos emancipades de toda vigilancia, 
 nos asumimos como identidades que
 parten de la reimaginación constante de 
 nuestres cuerpes. Rompemos con el 
@@ -736,13 +644,13 @@ imaginario olectivo de lo binario, y nos
  asumimos espectro, especímenes 
 con bordes porosos, 
 intermedios y fabulados.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-15" aria-labelledby="titulo-pagina-15">
-            <h3 id="titulo-pagina-15" tabindex="-1">Página 15 de 46 · Artes vivas</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-15.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Las                             como una 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-10" class="book-page" id="pagina-10">
+<h3 id="titulo-pagina-10" tabindex="-1">Página 10 de 41 · Artes vivas</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-10.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Las                             como una 
 suerte de concepto monstruo, 
 inacabado y liminar, acompañan
 nuestros desplazamientos 
@@ -753,17 +661,17 @@ lenguajes, para abrirnos a una
 estética de lo excluido y lo
 monstruoso: inestable, en fuga y 
 multiplicadora de caminos.</p>
-              <p>Artes vivas 
+<p>Artes vivas 
 monstruosas
  y montañosas</p>
-              <p>artes vivas,</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-16" aria-labelledby="titulo-pagina-16">
-            <h3 id="titulo-pagina-16" tabindex="-1">Página 16 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-16.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Nos inspira el territorio que 
+<p>artes vivas,</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-11" class="book-page" id="pagina-11">
+<h3 id="titulo-pagina-11" tabindex="-1">Página 11 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-11.webp" width="2400"/></div></div>
+<div class="book-text">
+<p>Nos inspira el territorio que 
 habitamos, la montaña y el                  , 
 su mixtura de especies y
 formas de vida que se entrelazan, 
@@ -784,53 +692,52 @@ arbóreas y rituales: no buscan
 representar la vida, sino dejarla 
 acontecer. Porque lo vivo no está 
 terminado: siempre está siendo.</p>
-              <p>RIO OTÚN</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-17" aria-labelledby="titulo-pagina-17">
-            <h3 id="titulo-pagina-17" tabindex="-1">Página 17 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-17.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Tres retratos en blanco y negro de personas con maquillaje, vestuarios y elementos vegetales, en un entorno boscoso.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-18" aria-labelledby="titulo-pagina-18">
-            <h3 id="titulo-pagina-18" tabindex="-1">Página 18 de 46 · Conjugación tercera</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-18.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>[HERBARIUM SPECIMEN]</p>
-              <p>CONJUGACIÒN 3:</p>
-              <p>TEATRO
+<p>RIO OTÚN</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-12" class="book-page" id="pagina-12">
+<h3 id="titulo-pagina-12" tabindex="-1">Página 12 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-12.webp" width="2400"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Tres retratos en blanco y negro de personas con maquillaje, vestuarios y elementos vegetales, en un entorno boscoso.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-13" class="book-page" id="pagina-13">
+<h3 id="titulo-pagina-13" tabindex="-1">Página 13 de 41 · Conjugación tercera</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-13.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>[HERBARIUM SPECIMEN]</p>
+<p>CONJUGACIÒN 3:</p>
+<p>TEATRO
 rituales</p>
-              <p>Y</p>
-              <p>desobedientes</p>
-              <p>Experiencia teatral, performativa y ritual de acuerpamiento CRIP</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-19" aria-labelledby="titulo-pagina-19">
-            <h3 id="titulo-pagina-19" tabindex="-1">Página 19 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-19.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Página principalmente visual; descripción editorial pendiente.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-20" aria-labelledby="titulo-pagina-20">
-            <h3 id="titulo-pagina-20" tabindex="-1">Página 20 de 46 · Herbarium Specimen</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-20.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Es una experiencia teatral, performativa y ritual de acuerpamiento Crip. Crip 
+<p>Y</p>
+<p>desobedientes</p>
+<p>Experiencia teatral, performativa y ritual de acuerpamiento CRIP</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-14" class="book-page" id="pagina-14">
+<h3 id="titulo-pagina-14" tabindex="-1">Página 14 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-14.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Página principalmente visual; descripción editorial pendiente.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-15" class="book-page" id="pagina-15">
+<h3 id="titulo-pagina-15" tabindex="-1">Página 15 de 41 · Herbarium Specimen</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-15.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Es una experiencia teatral, performativa y ritual de acuerpamiento Crip. Crip 
 proviene del inglés cripple, una palabra usada como insulto hacia las personas con 
 discapacidad, que reapropiamos para desactivar su poder y convertirla en una 
 postura política de resistencia al capacitismo.</p>
-              <p>[HERBARIUM SPECIMEN]</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-21" aria-labelledby="titulo-pagina-21">
-            <h3 id="titulo-pagina-21" tabindex="-1">Página 21 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-21.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Este ritual nace de 
+<p>[HERBARIUM SPECIMEN]</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-16" class="book-page" id="pagina-16">
+<h3 id="titulo-pagina-16" tabindex="-1">Página 16 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-16.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Este ritual nace de 
 observar la 
 en la Cuenca del Otún. 
 Nos inspiran sus formas, 
@@ -849,52 +756,51 @@ como geografías vivas,
 cambiantes y radicales: 
 seres fronterizos en 
 continua metamorfosis.</p>
-              <p>BIODIVERSIDAD</p>
-              <p>20
+<p>BIODIVERSIDAD</p>
+<p>20
 20</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-22" aria-labelledby="titulo-pagina-22">
-            <h3 id="titulo-pagina-22" tabindex="-1">Página 22 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-22.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Dos fotografías de escena: un grupo iluminado en azul y una figura con máscara y vestuario de colores.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-23" aria-labelledby="titulo-pagina-23">
-            <h3 id="titulo-pagina-23" tabindex="-1">Página 23 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-23.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>En escena, una manada de                                explora otras formas de habitar a 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-17" class="book-page" id="pagina-17">
+<h3 id="titulo-pagina-17" tabindex="-1">Página 17 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-17.webp" width="2400"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Dos fotografías de escena: un grupo iluminado en azul y una figura con máscara y vestuario de colores.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-18" class="book-page" id="pagina-18">
+<h3 id="titulo-pagina-18" tabindex="-1">Página 18 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-18.webp" width="2400"/></div></div>
+<div class="book-text">
+<p>En escena, una manada de                                explora otras formas de habitar a 
 través del teatro, el movimiento y el ritual. Las texturas del territorio se 
 transforman en máscaras, vestuarios y elementos sagrados, mientras los cuerpos 
 se mezclan. Una celebración monstruosa de la diferencia y el acuerpamiento como 
 resistencia a las normas que disciplinan nuestros cuerpos y formas de existir.</p>
-              <p>seres híbridos</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-24" aria-labelledby="titulo-pagina-24">
-            <h3 id="titulo-pagina-24" tabindex="-1">Página 24 de 46 · Acción desobediente I</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-24.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Te invitamos a transformar tu rostro mediante un collage, mezclando formas 
+<p>seres híbridos</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-19" class="book-page" id="pagina-19">
+<h3 id="titulo-pagina-19" tabindex="-1">Página 19 de 41 · Acción desobediente I</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-19.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Te invitamos a transformar tu rostro mediante un collage, mezclando formas 
 humanas, animales, vegetales, minerales o artificiales para crear una criatura que 
 desborde los límites de lo conocido.</p>
-              <p>Fotografía o dibujo de tu rostro, revistas o imágenes para recortar, tijeras, 
+<p>Fotografía o dibujo de tu rostro, revistas o imágenes para recortar, tijeras, 
 pegante y papel. También puedes usar telas, hojas secas de árboles y otros 
 materiales que tengas en casa.</p>
-              <p>ACCIÓN DESOBEDIENTE I:
+<p>ACCIÓN DESOBEDIENTE I:
 Especimenes Indomables</p>
-              <p>MATERIALES</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-25" aria-labelledby="titulo-pagina-25">
-            <h3 id="titulo-pagina-25" tabindex="-1">Página 25 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-25.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>¡MANOS A LA MUTACIÓN!</p>
-              <p>1. Parte de tu rostro. Usa una fotografía o dibuja tu 
+<p>MATERIALES</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-20" class="book-page" id="pagina-20">
+<h3 id="titulo-pagina-20" tabindex="-1">Página 20 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-20.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>¡MANOS A LA MUTACIÓN!</p>
+<p>1. Parte de tu rostro. Usa una fotografía o dibuja tu 
 rostro en una hoja.
 2. Reúne otras formas de vida. Recorta ojos, raíces, 
 hojas, escamas, garras, hongos, máquinas o cualquier 
@@ -905,35 +811,31 @@ aparezcan formas extrañas, inesperadas e imperfectas.
 4. Dale existencia a tu criatura. Ponle un nombre e 
 imagina cómo habita el territorio, qué poderes tiene y 
 con qué otros seres podría acuerparse.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-26" aria-labelledby="titulo-pagina-26">
-            <h3 id="titulo-pagina-26" tabindex="-1">Página 26 de 46 · Cuerpxs mutantes</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-26.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Laboratorios de artes vivas, máscaras y pasarela 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-21" class="book-page" id="pagina-21">
+<h3 id="titulo-pagina-21" tabindex="-1">Página 21 de 41 · Cuerpxs mutantes</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-21.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Laboratorios de artes vivas, máscaras y pasarela 
 fierosa de identidades disca, rarezas, disidencias y 
 feminidades de la provincia</p>
-              <p>[CUERPXS MUTANTES]</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-27" aria-labelledby="titulo-pagina-27">
-            <h3 id="titulo-pagina-27" tabindex="-1">Página 27 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-27.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>En escena, una manada de                                       explora otras formas de habitar a 
-través del teatro, el movimiento y el ritual. Las texturas del territorio se 
-transforman en máscaras, vestuarios y elementos sagrados, mientras los cuerpos 
-se mezclan. Una celebración monstruosa de la diferencia y el acuerpamiento como 
-resistencia a las normas que disciplinan nuestros cuerpos y formas de existir.</p>
-              <p>Las profundidades de la tierra, los confines más 
+<p>[CUERPXS MUTANTES]</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-22" class="book-page" id="pagina-22">
+<h3 id="titulo-pagina-22" tabindex="-1">Página 22 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-22.webp" width="1800"/></div></div>
+<div class="book-text">
+
+<p>Las profundidades de la tierra, los confines más 
 distantes del cosmos y las deidades que se pasean por 
 ese espacio liminal nos compartieron una claridad como 
 un susurro: El rezo que hemos elevado en colectivo para 
 honrar la naturaleza caótica y porosa de nuestres 
 cuerpes encontró respuesta: Nuestras diferencias, 
 lejos de separarnos, nos unen.</p>
-              <p>Así nació Cuerpes Mutantes, una juntanza que 
+<p>Así nació Cuerpes Mutantes, una juntanza que 
 invocamos en 2025 desde Les Cuerpes del Caos con 
 personas disca, neurodivergentes, mujeres, feminidades 
 y personas sexogénero disidentes de Pereira. Durante 
@@ -942,115 +844,112 @@ lo disca, lo cuir y nuestras rarezas. Entre
 conversaciones, ejercicios de movimiento, contacto y 
 expresión corporal, tejimos la confianza necesaria para 
 explorar otras formas de habitarnos y encontrarnos.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-28" aria-labelledby="titulo-pagina-28">
-            <h3 id="titulo-pagina-28" tabindex="-1">Página 28 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-28.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografías de participantes con máscaras y vestuario intervenido, bajo iluminación roja y verde.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-29" aria-labelledby="titulo-pagina-29">
-            <h3 id="titulo-pagina-29" tabindex="-1">Página 29 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-29.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografías de participantes con máscaras y atuendos escénicos, iluminados en rojo y azul.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-30" aria-labelledby="titulo-pagina-30">
-            <h3 id="titulo-pagina-30" tabindex="-1">Página 30 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-30.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Creamos máscaras con retazos textiles, cables y residuos tecnológicos, mezclando 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-23" class="book-page" id="pagina-23">
+<h3 id="titulo-pagina-23" tabindex="-1">Página 23 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-23.webp" width="2400"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografías de participantes con máscaras y vestuario intervenido, bajo iluminación roja y verde.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-24" class="book-page" id="pagina-24">
+<h3 id="titulo-pagina-24" tabindex="-1">Página 24 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-24.webp" width="2400"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografías de participantes con máscaras y atuendos escénicos, iluminados en rojo y azul.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-25" class="book-page" id="pagina-25">
+<h3 id="titulo-pagina-25" tabindex="-1">Página 25 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-25.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Creamos máscaras con retazos textiles, cables y residuos tecnológicos, mezclando 
 la piel y el circuito, lo orgánico y lo inorgánico. Cada criatura se convirtió en una 
 extensión para acuerpar otras identidades y recordar que nuestras pieles pueden
  transformarse sin que haya nada que corregir.</p>
-              <p>Al final, nos tomamos la calle y convertimos el espacio público en una antipasarela: 
+<p>Al final, nos tomamos la calle y convertimos el espacio público en una antipasarela: 
 cuerpas extrañas e impredecibles que desarman los códigos de la belleza y hacen de 
 la indumentaria un gesto de insumisión. Una manada mutante que no busca ser 
 aceptada, sino trastocar las formas en que aprendimos a mirar, vestir y nombrar 
 nuestres cuerpes.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-31" aria-labelledby="titulo-pagina-31">
-            <h3 id="titulo-pagina-31" tabindex="-1">Página 31 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-31.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografía de una representación en escena con iluminación verde, figuras en vestuario y elementos dispuestos en el suelo.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-32" aria-labelledby="titulo-pagina-32">
-            <h3 id="titulo-pagina-32" tabindex="-1">Página 32 de 46 · Acción desobediente II</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-32.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Vamos a crear una máscara mutante mezclando telas, cables, botones y 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-26" class="book-page" id="pagina-26">
+<h3 id="titulo-pagina-26" tabindex="-1">Página 26 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-26.webp" width="1800"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografía de una representación en escena con iluminación verde, figuras en vestuario y elementos dispuestos en el suelo.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-27" class="book-page" id="pagina-27">
+<h3 id="titulo-pagina-27" tabindex="-1">Página 27 de 41 · Acción desobediente II</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-27.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Vamos a crear una máscara mutante mezclando telas, cables, botones y 
 piezas encontradas. ¡Desarma lo conocido e inventa otras formas de existir!</p>
-              <p>ACCIÓN DESOBEDIENTE II:
+<p>ACCIÓN DESOBEDIENTE II:
 [prótesis imaginarias]</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-33" aria-labelledby="titulo-pagina-33">
-            <h3 id="titulo-pagina-33" tabindex="-1">Página 33 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-33.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>1.Consigue tu base. Busca una bolsa de tela pequeña, una 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-28" class="book-page" id="pagina-28">
+<h3 id="titulo-pagina-28" tabindex="-1">Página 28 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-28.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>1.Consigue tu base. Busca una bolsa de tela pequeña, una 
 funda o un retazo de tela. Será el territorio de tu mutación.</p>
-              <p>2.Rebusca y recolecta. Busca botones, cables, tapas, piezas 
+<p>2.Rebusca y recolecta. Busca botones, cables, tapas, piezas 
 de juguetes, retazos y otros objetos reutilizados. 
 ¡Todo puede mutar!</p>
-              <p>3.Muta sin pedir permiso. Pega o cose los materiales sobre la 
+<p>3.Muta sin pedir permiso. Pega o cose los materiales sobre la 
 tela. Añade extensiones, piezas y formas extrañas. Crea un rostro 
 animal, mecánico, vegetal o completamente desconocido.</p>
-              <p>4. Activa tu criatura. ¿Qué poderes tiene? Inventa un sonido, 
+<p>4. Activa tu criatura. ¿Qué poderes tiene? Inventa un sonido, 
 un gesto o un movimiento para mostrar cómo percibe y 
 transforma su mundo. Puedes usar la máscara puesta o explorarla 
 sin llevarla en el rostro.</p>
-              <p>¡MANOS A LA MUTACIÓN!
+<p>¡MANOS A LA MUTACIÓN!
 32</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-34" aria-labelledby="titulo-pagina-34">
-            <h3 id="titulo-pagina-34" tabindex="-1">Página 34 de 46 · Orgullo diska</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-34.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>ORGULLO DISKA</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-35" aria-labelledby="titulo-pagina-35">
-            <h3 id="titulo-pagina-35" tabindex="-1">Página 35 de 46 · Antimoda Radikal</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-35.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>[Antimoda Radikal]</p>
-              <p>Conjuro audiovisual de identidades subversivas contra cis-tema</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-36" aria-labelledby="titulo-pagina-36">
-            <h3 id="titulo-pagina-36" tabindex="-1">Página 36 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-36.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Los océanos que nos sostuvieron con su ternura salada cuando fuimos 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-29" class="book-page" id="pagina-29">
+<h3 id="titulo-pagina-29" tabindex="-1">Página 29 de 41 · Orgullo diska</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-29.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>ORGULLO DISKA</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-30" class="book-page" id="pagina-30">
+<h3 id="titulo-pagina-30" tabindex="-1">Página 30 de 41 · Antimoda Radikal</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-30.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>[Antimoda Radikal]</p>
+<p>Conjuro audiovisual de identidades subversivas contra cis-tema</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-31" class="book-page" id="pagina-31">
+<h3 id="titulo-pagina-31" tabindex="-1">Página 31 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-31.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Los océanos que nos sostuvieron con su ternura salada cuando fuimos 
 arrojades a la deriva hoy lloran bajo el peso de las islas de basura y el 
 calentamiento de sus aguas. Las montañas también llevan las marcas de 
 una industria de la moda que explota cuerpos humanos, animales y 
 naturaleza, imponiendo ideales de belleza que convierten nuestras 
 diferencias en algo que debe corregirse.</p>
-              <p>Desde la terquedad creativa de nuestras indumentarias, hacemos de la 
+<p>Desde la terquedad creativa de nuestras indumentarias, hacemos de la 
 diferencia una potencia y de la ropa un escudo, un arma y un refugio. Así 
 nace Antimoda Radikal, un fashion film que entrelaza indumentaria, 
 video, sonido y performance para celebrar nuestras identidades 
 disidentes y convertir la moda en una insurrección estética.</p>
-              <p>Nos rebelamos ante esas lógicas!</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-37" aria-labelledby="titulo-pagina-37">
-            <h3 id="titulo-pagina-37" tabindex="-1">Página 37 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-37.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Inspirades en la Barca de les Loques, seis 
+<p>Nos rebelamos ante esas lógicas!</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-32" class="book-page" id="pagina-32">
+<h3 id="titulo-pagina-32" tabindex="-1">Página 32 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-32.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Inspirades en la Barca de les Loques, seis 
 presencias llegan a la deriva a la cuenca del 
 río Otún: 
 La Alquimista/ 
@@ -1059,124 +958,121 @@ El Guardabosques/
 La Druida/
 El Sabio y 
 Tánatos.</p>
-              <p>Desterrades, monstruoses e indomables, 
+<p>Desterrades, monstruoses e indomables, 
 encuentran en este territorio la posibilidad 
 de reconocerse, acuerparse y formar 
 una manada.</p>
-              <p>Sus  vestuarios y rituales enlazan sus 
+<p>Sus  vestuarios y rituales enlazan sus 
 cuerpos con el territorio para defender 
 aquello que les permite existir.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-38" aria-labelledby="titulo-pagina-38">
-            <h3 id="titulo-pagina-38" tabindex="-1">Página 38 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-38.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Antimoda Radikal es nuestro conjuro contra el olvido: llegamos de ninguna parte 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-33" class="book-page" id="pagina-33">
+<h3 id="titulo-pagina-33" tabindex="-1">Página 33 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-33.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Antimoda Radikal es nuestro conjuro contra el olvido: llegamos de ninguna parte 
 y encontramos dónde echar raíces. Somos seis guardianes, somos manada, somos 
 resistencia indómita.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-39" aria-labelledby="titulo-pagina-39">
-            <h3 id="titulo-pagina-39" tabindex="-1">Página 39 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-39.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografía de un grupo con vestuarios y maquillaje artístico en un bosque, alrededor de una superficie de piedra.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-40" aria-labelledby="titulo-pagina-40">
-            <h3 id="titulo-pagina-40" tabindex="-1">Página 40 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-40.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Dos retratos de participantes con maquillaje de colores y vestuario oscuro en un entorno natural.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-41" aria-labelledby="titulo-pagina-41">
-            <h3 id="titulo-pagina-41" tabindex="-1">Página 41 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-41.webp" alt="" width="1600" height="573" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-
-              <p class="visual-description"><strong>Descripción visual preliminar:</strong> Tres retratos de figuras con maquillaje y atuendos artísticos en un entorno boscoso.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-42" aria-labelledby="titulo-pagina-42">
-            <h3 id="titulo-pagina-42" tabindex="-1">Página 42 de 46 · Acción desobediente III</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-42.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>ACCION DESOBEDIENTE  III:</p>
-              <p>[DESCOSE LA NORMA]</p>
-              <p>La moda impone las reglas. Nosotres las rompemos.</p>
-              <p>Transforma prendas usadas, mezcla materiales y altera las formas de vestir.</p>
-              <p>¡HAZLO TÚ MISME Y CON TUS AMIGUES!</p>
-              <p>1. Busca tu prenda. Elige una camiseta, un pantalón, una falda, un abrigo o 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-34" class="book-page" id="pagina-34">
+<h3 id="titulo-pagina-34" tabindex="-1">Página 34 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-34.webp" width="1800"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Fotografía de un grupo con vestuarios y maquillaje artístico en un bosque, alrededor de una superficie de piedra.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-35" class="book-page" id="pagina-35">
+<h3 id="titulo-pagina-35" tabindex="-1">Página 35 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-35.webp" width="2400"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Dos retratos de participantes con maquillaje de colores y vestuario oscuro en un entorno natural.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-36" class="book-page" id="pagina-36">
+<h3 id="titulo-pagina-36" tabindex="-1">Página 36 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="782" loading="lazy" src="sources/pdf/paginas-v7/pagina-36.webp" width="2400"/></div></div>
+<div class="book-text">
+<p class="visual-description"><strong>Descripción visual preliminar:</strong> Tres retratos de figuras con maquillaje y atuendos artísticos en un entorno boscoso.</p>
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-37" class="book-page" id="pagina-37">
+<h3 id="titulo-pagina-37" tabindex="-1">Página 37 de 41 · Acción desobediente III</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-37.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>ACCION DESOBEDIENTE  III:</p>
+<p>[DESCOSE LA NORMA]</p>
+<p>La moda impone las reglas. Nosotres las rompemos.</p>
+<p>Transforma prendas usadas, mezcla materiales y altera las formas de vestir.</p>
+<p>¡HAZLO TÚ MISME Y CON TUS AMIGUES!</p>
+<p>1. Busca tu prenda. Elige una camiseta, un pantalón, una falda, un abrigo o 
 algunos retazos de tela que tengas en casa.</p>
-              <p>2. Interviene y combina. Corta, deshilacha, cose o pega telas. Añade 
+<p>2. Interviene y combina. Corta, deshilacha, cose o pega telas. Añade 
 botones, cables, retazos y otros materiales para transformar la prenda.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-43" aria-labelledby="titulo-pagina-43">
-            <h3 id="titulo-pagina-43" tabindex="-1">Página 43 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-43.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>3. Explora otras formas de vestir. Prueba tu creación y juega con sus 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-38" class="book-page" id="pagina-38">
+<h3 id="titulo-pagina-38" tabindex="-1">Página 38 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-38.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>3. Explora otras formas de vestir. Prueba tu creación y juega con sus 
 volúmenes, texturas y formas. También puedes explorarla con las manos y 
 descubrir otras maneras de llevarla.</p>
-              <p>4. Dale vida a tu indumentaria. Ponte tu creación y explora cómo se 
+<p>4. Dale vida a tu indumentaria. Ponte tu creación y explora cómo se 
 mueve contigo. Juega con las posturas, los gestos y los movimientos para 
 expresar rebeldía, extrañeza, fuerza o fragilidad. Graba con tu celular esos 
 momentos y los detalles de la prenda. Añade sonidos, música o palabras para 
 crear una pequeña pieza audiovisual.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-44" aria-labelledby="titulo-pagina-44">
-            <h3 id="titulo-pagina-44" tabindex="-1">Página 44 de 46 · Epílogo</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-44.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Epílogo:</p>
-              <p>Después del colapso, florecemos</p>
-              <p>Reivindicamos la naturaleza entrópica, caótica y radicalmente mágica de 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-39" class="book-page" id="pagina-39">
+<h3 id="titulo-pagina-39" tabindex="-1">Página 39 de 41 · Epílogo</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-39.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Epílogo:</p>
+<p>Después del colapso, florecemos</p>
+<p>Reivindicamos la naturaleza entrópica, caótica y radicalmente mágica de 
 nuestras corporalidades, históricamente nombradas abyectas, monstruosas, 
 incapaces y tullidas. Nos rebelamos ante las etiquetas y las violencias que 
 pretenden clasificar, controlar y anular la vida en toda su diversidad.</p>
-              <p>Nuestra lucha crip, disca y neurodivergente es una apuesta por liberar 
+<p>Nuestra lucha crip, disca y neurodivergente es una apuesta por liberar 
 los cuerpos de las imposiciones que los atraviesan. Desde una juntanza 
 anticapacitista, transfeminista y antirracista, desafiamos el 
 cis-tema que explota, jerarquiza y deshumaniza la diferencia.</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-45" aria-labelledby="titulo-pagina-45">
-            <h3 id="titulo-pagina-45" tabindex="-1">Página 45 de 46</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-45.webp" alt="" width="1600" height="1074" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Aunque nos hayan expulsado hacia los confines para no ser 
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-40" class="book-page" id="pagina-40">
+<h3 id="titulo-pagina-40" tabindex="-1">Página 40 de 41</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-40.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Aunque nos hayan expulsado hacia los confines para no ser 
 vistes ni sentides, allí encontramos refugio, potencia y 
 otras formas de habitarnos. Con nuestras artes vivas, 
 nuestras pieles, pétalos y pelajes, hacemos de la ternura, la 
 furia y el movimiento formas de resistencia.</p>
-              <p>Nuestres cuerpes no son error, déficit ni exceso. Somos 
+<p>Nuestres cuerpes no son error, déficit ni exceso. Somos 
 cuerpxs vives, polítiques e indomables.</p>
-              <p>Somos furia disca y crip, el caos que desbarata la norma 
+<p>Somos furia disca y crip, el caos que desbarata la norma 
 y la memoria que persistirá después del colapso...</p>
-            </div>
-          </article>
-          <article class="book-page" id="pagina-46" aria-labelledby="titulo-pagina-46">
-            <h3 id="titulo-pagina-46" tabindex="-1">Página 46 de 46 · Contraportada</h3>
-            <div class="book-visual" aria-hidden="true"><div class="book-sheet"><img src="sources/pdf/paginas/pagina-46.webp" alt="" width="1600" height="1075" loading="lazy" decoding="async"></div></div>
-            <div class="book-text">
-              <p>Una producción de:
+</div>
+</article>
+<article aria-labelledby="titulo-pagina-41" class="book-page" id="pagina-41">
+<h3 id="titulo-pagina-41" tabindex="-1">Página 41 de 41 · Contraportada</h3>
+<div aria-hidden="true" class="book-visual"><div class="book-sheet"><img alt="" decoding="async" height="1146" loading="lazy" src="sources/pdf/paginas-v7/pagina-41.webp" width="1800"/></div></div>
+<div class="book-text">
+<p>Una producción de:
 Apoya:</p>
-            </div>
-          </article>
-        </div>
+</div>
+</article>
+</div>
         <nav class="book-nav" id="bookNav" aria-label="Navegación de páginas del libro" hidden>
           <button type="button" class="btn secondary" id="bookPrev" aria-controls="bookPages" aria-disabled="true" aria-label="Anterior: volver a la página anterior del libro">Anterior</button>
-          <p class="page-counter" id="bookStatus" aria-hidden="true">1 de 46</p>
+          <p class="page-counter" id="bookStatus" aria-hidden="true">1 de 41</p>
           <button type="button" class="btn secondary" id="bookNext" aria-controls="bookPages" aria-label="Siguiente: avanzar a la próxima página del libro">Siguiente</button>
         </nav>
-        <p class="book-links"><a href="sources/pdf/gramaticas-del-caos.pdf" aria-label="Abrir PDF original del libro">Abrir PDF original</a></p>
-        <p class="book-quality">El orden del texto y las descripciones de imágenes requieren revisión editorial.</p>
+        <p class="book-links"><a href="sources/pdf/gramaticas-del-caos.pdf?v=7" aria-label="Abrir PDF original del libro">Abrir PDF original</a></p>
+        <p class="book-quality">La alternativa textual se conserva de la edición anterior y se ajustó a las páginas de esta edición. El PDF final no contiene texto extraíble; queda pendiente revisar la equivalencia del texto y las descripciones de imágenes.</p>
         <noscript><p>Las páginas y sus textos están disponibles en lectura continua sin JavaScript. Usa el índice para saltar a un capítulo.</p></noscript>
       </div>
     </section>
@@ -1291,16 +1187,53 @@ Apoya:</p>
 })();
 </script>
 <script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const audio = $('audioPlayer'), ui = $('customAudio'), play = $('audioPlay'), seek = $('audioSeek');
+  const back = $('audioBack'), forward = $('audioForward'), rate = $('audioRate'), volume = $('audioVolume'), status = $('audioStatus');
+  const key = 'gdc-audiolibro-progress-v7';
+  let restored = false, lastSaved = -15;
+  const fmt = v => { v = Math.max(0, Math.floor(Number.isFinite(v) ? v : 0)); const h = Math.floor(v/3600), m = Math.floor(v%3600/60), sec = String(v%60).padStart(2,'0'); return h ? `${h}:${String(m).padStart(2,'0')}:${sec}` : `${m}:${sec}`; };
+  const spoken = v => { v = Math.max(0, Math.floor(Number.isFinite(v) ? v : 0)); return `${Math.floor(v/60)} minutos y ${v%60} segundos`; };
+  function ready(){ return Number.isFinite(audio.duration) && audio.duration > 0; }
+  function paint(){
+    const d = ready() ? audio.duration : 0, t = Math.min(d, audio.currentTime || 0);
+    seek.max = d || 1; seek.value = t; seek.disabled = !d; back.disabled = !d; forward.disabled = !d;
+    seek.setAttribute('aria-valuetext', `${spoken(t)} de ${spoken(d)}`);
+    $('audioTime').textContent = `${fmt(t)} / ${fmt(d)}`;
+  }
+  function label(){ const paused = audio.paused || audio.ended; play.textContent = paused ? 'Reproducir' : 'Pausar'; play.setAttribute('aria-label', paused ? 'Reproducir el audiolibro' : 'Pausar el audiolibro'); }
+  function save(force=false){ if(!ready() || !restored) return; if(!force && Math.abs(audio.currentTime-lastSaved)<10)return; lastSaved=audio.currentTime; try { localStorage.setItem(key, String(audio.ended ? 0 : audio.currentTime)); } catch(_){} }
+  function metadata(){
+    if(!ready())return;
+    if(!restored){restored=true;try{const v=Number(localStorage.getItem(key));if(v>0 && v<audio.duration-2 && audio.currentTime<1){audio.currentTime=v;status.textContent='Se recuperó tu posición anterior.';}}catch(_){} }
+    paint(); label();
+  }
+  function jump(t){ if(!ready())return; try{audio.currentTime=Math.max(0,Math.min(audio.duration,t));paint();save(true);}catch(_){status.textContent='No se pudo cambiar la posición del audio.';} }
+  play.addEventListener('click', async () => { if(!audio.paused && !audio.ended){audio.pause();return;} try{if(audio.error)audio.load(); if(audio.ended)audio.currentTime=0; await audio.play(); status.textContent='';}catch(_){status.textContent='No se pudo reproducir el audio. Pulsa Reproducir para intentar de nuevo.';label();} });
+  back.addEventListener('click',()=>jump(audio.currentTime-15)); forward.addEventListener('click',()=>jump(audio.currentTime+15)); seek.addEventListener('input',()=>jump(Number(seek.value)));
+  rate.addEventListener('change',()=>{audio.defaultPlaybackRate=audio.playbackRate=Number(rate.value);});
+  volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;volume.setAttribute('aria-valuetext',`${volume.value} por ciento`);});
+  audio.addEventListener('loadedmetadata',metadata); audio.addEventListener('durationchange',metadata); audio.addEventListener('timeupdate',()=>{paint();save();});
+  audio.addEventListener('play',label); audio.addEventListener('pause',()=>{label();save(true);}); audio.addEventListener('ended',()=>{label();save(true);status.textContent='Audiolibro finalizado.';});
+  audio.addEventListener('playing',()=>{status.textContent='';});
+  audio.addEventListener('error',()=>{status.textContent='No se pudo cargar el audiolibro. Comprueba que el archivo MP3 esté publicado en sources/audio. Puedes reintentar con Reproducir.';label();});
+  window.addEventListener('pagehide',()=>save(true));
+  paint();label();if(audio.readyState>=1)metadata();
+  ui.hidden=false;audio.controls=false;audio.hidden=true;
+})();
+</script>
+<script>
 // Rutas relativas a index.html. Editar aquí si cambian los nombres.
 window.MEDIA = {
-        audiolibro: { src: 'sources/audio/audiolibro.mp3' },
         videos: [
           { titulo: 'Acceso Cuerpes Mutantes', youtube: '1lCEWFcNrUQ' },
           { titulo: 'Herbarium Specimen',      youtube: 'vhaqFU5cNGk' },
           { titulo: 'Antimoda Radikal',        youtube: 'uPJ_B7K8Fa4' }
         ],
         lsc: { src: 'gramaticas-del-caos-lsc.mp4', poster: '', captions: '' },
-        pdf: { src: 'sources/pdf/gramaticas-del-caos.pdf', paginas: 'sources/pdf/paginas/' }
+        pdf: { src: 'sources/pdf/gramaticas-del-caos.pdf', paginas: 'sources/pdf/paginas-v7/' }
       };
 
 </script>
@@ -1378,64 +1311,7 @@ window.MEDIA = {
         syncPressed();
       }
 
-      /* ======================= Audiolibro (reproductor en píldora) ======================= */
       const audio = $('#audioPlayer');
-      const audioStatus = $('#audioStatus');
-      const rateSel = $('#audioRate');
-      const playBtn = $('#audioPlay');
-      const seek = $('#audioSeek');
-      const timeEl = $('#audioTime');
-      const getRate = () => Number(rateSel.value || 1);
-
-      const fmt = (s) => {
-        if (!isFinite(s)) return '0:00';
-        s = Math.max(0, Math.floor(s));
-        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = String(s % 60).padStart(2, '0');
-        return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
-      };
-      const paintSeek = () => {
-        const d = audio.duration || 0;
-        seek.style.setProperty('--p', d ? (audio.currentTime / d * 100) + '%' : '0%');
-        seek.value = audio.currentTime || 0;
-        seek.setAttribute('aria-valuetext', `${fmt(audio.currentTime)} de ${fmt(d)}`);
-        timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(d)}`;
-      };
-      const setPlayLabel = () => {
-        const loaded = !!audio.getAttribute('src');
-        playBtn.dataset.playing = String(loaded && !audio.paused);
-        playBtn.setAttribute('aria-label', !loaded ? 'Audiolibro no disponible aún' : audio.paused ? 'Pulse aquí para reproducir el audiolibro' : 'Pulse aquí para pausar el audiolibro');
-      };
-
-      /* Carga el MP3 configurado en MEDIA.audiolibro */
-      const audioSrc = (MEDIA.audiolibro || {}).src;
-      if (audioSrc) {
-        audio.src = audioSrc;
-        audio.defaultPlaybackRate = audio.playbackRate = getRate();
-        playBtn.disabled = false;
-        setPlayLabel(); paintSeek();
-      } else {
-        audioStatus.textContent = 'Aún no hay audio disponible.';
-      }
-
-      playBtn.addEventListener('click', () => {
-        if (!audio.getAttribute('src')) return;
-        if (audio.paused) audio.play().catch(() => { audioStatus.textContent = 'No se pudo reproducir el audio.'; });
-        else audio.pause();
-      });
-      seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); paintSeek(); });
-      audio.addEventListener('loadedmetadata', () => { seek.max = audio.duration || 0; seek.disabled = !Number.isFinite(audio.duration); paintSeek(); });
-      audio.addEventListener('timeupdate', paintSeek);
-      audio.addEventListener('play', () => { setPlayLabel(); pauseOtherMedia(); });
-      audio.addEventListener('pause', setPlayLabel);
-      audio.addEventListener('ended', setPlayLabel);
-      audio.addEventListener('error', () => {
-        if (!audio.getAttribute('src')) return;
-        audioStatus.textContent = 'No se pudo cargar el audio.'; playBtn.disabled = true; seek.disabled = true;
-        console.warn('No se pudo cargar el audio:', audio.getAttribute('src'));
-      });
-      $('#audioVolume').addEventListener('input', e => { audio.volume = Number(e.target.value); });
-      rateSel.addEventListener('change', () => { audio.defaultPlaybackRate = audio.playbackRate = getRate(); });
-      audio.controls = false; $('#customAudio').hidden = false; $('#audioTools').hidden = false;
 
       /* ======================= Carrusel de videos (YouTube) ======================= */
       const VIDEOS = MEDIA.videos;
@@ -1540,7 +1416,7 @@ window.MEDIA = {
       lscPlayer.addEventListener('play', () => { audio.pause(); frames.forEach(pauseYT); });
 
       /* Si empieza el audiolibro, se pausan los videos (evita dos audios a la vez) */
-      function pauseOtherMedia() { lscPlayer.pause(); frames.forEach(pauseYT); }
+      audio.addEventListener('play', () => { lscPlayer.pause(); frames.forEach(pauseYT); });
     })();
 
 </script>
